@@ -1,56 +1,42 @@
-# Welcome to your Expo app 👋
+# MALENADU CATERERS
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Personal catering-business management app for Android. Owner-only (one Google account), bilingual English and ಕನ್ನಡ, data in Firebase Firestore, runs on the free Firebase Spark plan.
 
-## Get started
+**Current status:** Phase 1 (scaffold). See [DEVELOPMENT_PROGRESS.md](DEVELOPMENT_PROGRESS.md) for completed, deferred and untested items.
 
-1. Install dependencies
+## Documentation
+| File | Contents |
+|---|---|
+| [DEVELOPMENT_PROGRESS.md](DEVELOPMENT_PROGRESS.md) | Status per phase and per item |
+| [COST_AND_LICENSES.md](COST_AND_LICENSES.md) | Every dependency and service, license, pricing, limits |
+| [FIREBASE_SETUP.md](FIREBASE_SETUP.md) | Firebase project, Firestore, owner UID, rules |
+| [GOOGLE_AUTH_SETUP.md](GOOGLE_AUTH_SETUP.md) | Google sign-in and OAuth consent |
+| [TRANSLATION_SETUP.md](TRANSLATION_SETUP.md) | Automatic Kannada translation (deferred) |
+| [ANDROID_BUILD_GUIDE.md](ANDROID_BUILD_GUIDE.md) | JDK, Android SDK, env vars, dev build, signing |
 
-   ```bash
-   npm install
-   ```
-
-2. Start the app
-
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
+## Development commands
+```powershell
+npm install                 # install dependencies
+npx tsc --noEmit            # type check
+npx expo lint               # lint
+npx expo-doctor             # dependency/config diagnostics
+npx expo start              # dev server (after the dev build is installed)
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+Install new packages with `npx expo install <package>` so versions match Expo SDK 58.
 
-### Other setup steps
+## Project layout
+- `src/app/` – Expo Router screens (every file is a route).
+- `src/features/` – feature modules (dashboard, events, calendar, menus, notifications, printing, authentication).
+- `src/services/` – data and side-effect services (events, menus, translation, notifications, pdf).
+- `src/firebase/` – Firebase wiring. `src/locales/` – `en.json` and `kn.json`.
+- `src/constants/config.ts` – non-secret app constants.
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+## Setup order
+1. Read [FIREBASE_SETUP.md](FIREBASE_SETUP.md) and [GOOGLE_AUTH_SETUP.md](GOOGLE_AUTH_SETUP.md).
+2. Copy `.env.example` to `.env` and fill the values.
+3. Place `google-services.json` at the project root (never commit it).
+4. Follow [ANDROID_BUILD_GUIDE.md](ANDROID_BUILD_GUIDE.md) for the phone build.
 
-## Learn more
-
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+## Repository hygiene
+Secrets, keystores, `.env` and `google-services.json` are git-ignored. Do not commit them.
